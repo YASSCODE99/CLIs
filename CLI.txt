@@ -1,0 +1,121 @@
+--------------------------
+React
+--------------------------
+pnpm create vite@latest . --prefer-offline     #Crear un proyecto de la ultima version de react con vite 
+
+
+
+
+
+
+
+-------------------------
+Tailwind CSS
+-------------------------
+pnpm install tailwindcss @tailwindcss/vite  #Instalar Tailwind CSS en el proyecto
+
+********Configure the Vite plugin*********
+import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [
+    tailwindcss(),
+  ],
+})
+******************************************
+
+**********Import Tailwind CSS************
+@import "tailwindcss";
+*****************************************
+
+-------------------------------------
+Prisma
+-------------------------------------
+pnpm prisma init  #Inicializa Prisma en el proyecto. Crea la carpeta prisma/, el schema.prisma y el .env.
+pnpm prisma generate  #Genera el Prisma Client a partir del schema. Necesario después de cambios en el modelo.
+pnpm prisma migrate dev  #Crea y aplica migraciones en desarrollo. Actualiza la BD y el schema.
+pnpm prisma migrate deploy  #Aplica migraciones ya creadas (ideal para producción).
+pnpm prisma migrate reset  #Borra la base de datos, vuelve a crearla y reaplica migraciones (⚠️ pierde datos).
+pnpm prisma db push  #Sincroniza el schema con la BD sin migraciones (rápido para prototipos).
+pnpm prisma db pull  #Lee una base de datos existente y genera el schema.prisma.
+pnpm prisma studio  #Abre una UI web para ver y editar datos de la BD visualmente.
+pnpm prisma validate  #Valida que el schema.prisma esté correcto.
+pnpm prisma format  #Da formato al schema.prisma.
+pnpm prisma version  #Muestra la versión de Prisma instalada.
+
+-------------------------------
+Shadcn
+-------------------------------
+*********Edit tsconfig.json file**************
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+************************************************
+***********Edit tsconfig.app.json file**********
+{
+  "compilerOptions": {
+    // ...
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+    // ...
+  }
+}
+************************************************
+************Update vite.config.ts***************
+import path from "path"
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+})
+*************************************************
+*************Run the CLI*************************
+pnpm dlx shadcn@latest init
+*************************************************
+****************Add Components*******************
+pnpm dlx shadcn@latest add button
+ THEN...
+ import { Button } from "@/components/ui/button"
+
+function App() {
+  return (
+    <div className="flex min-h-svh flex-col items-center justify-center">
+      <Button>Click me</Button>
+    </div>
+  )
+}
+
+export default App
+*************************************************
+
+=============================
+Otras Librerias
+===========================
+pnpm add -D @types/node    => Shadcn
